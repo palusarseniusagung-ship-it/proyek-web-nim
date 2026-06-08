@@ -1,0 +1,68 @@
+<style>
+    nav {
+        background-color: #333;
+        display: inline-block;
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .menu-utama > li {
+        float: left;
+        position: relative;
+    }
+
+    .menu-utama li a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 15px, 25px;
+        font-family: Arial, sans-serif;
+    }
+
+    .dropdown, .sub-dropdown {
+        display: none;
+        position: absolute;
+        background-color: #3498db;
+        min-width: 150px;
+    }
+
+    .menu-utama li:hover > .sub-dropdown {
+        display: block;
+    }
+
+    .dropdown li:hover > .sub-dropdown {
+        display: block;
+        top: 0;
+        left: 100%;
+    }
+
+    .menu-utama li:hover > a {
+        background-color: #111;
+    }
+
+    
+</style>
+<nav>
+    <ul class="menu-utama">
+        <li><a href="#">Home</a></li>
+        <li>
+            <a href="#">Products</a>
+            <ul class="dropdown">
+                <li><a href="#">Product 1</a></li>
+                <li>
+                    <a href="#">Product 2</a>
+                    <ul class="sub-dropdown">
+                        <li><a href="#"><Sub Product></a></li>
+                        <li><a href="#"><Sub Product></a></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>

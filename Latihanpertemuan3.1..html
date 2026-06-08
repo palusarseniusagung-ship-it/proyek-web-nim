@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulir Pendaftaran Bank Primadona</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .container { border: 2px solid black; padding: 20px; width: 80%; margin: auto; }
+        h2 { margin-top: 0; }
+        fieldset { border: 1px solid #ccc; padding: 10px; }
+        legend { background-color: #ddd; padding: 2px 10px; border: 1px solid #999; }
+        ul { list-style-type: disc; }
+        li { margin-bottom: 10px; }
+        label { display: inline-block; width: 150px; font-weight: bold; }
+        textarea { vertical-align: top; width: 400px; height: 80px; }
+        .buttons { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Formulir Pendaftaran Bank Primadona</h2>
+    
+    <p>Upload foto anda menggunakan fasilitas online ini:</p>
+    <input type="file" name="foto">
+    <button type="button">Browse...</button>
+
+    <h3>Masukkan kelengkapan data anda dibawah ini :</h3>
+
+    <fieldset>
+        <legend>Data Nasabah</legend>
+        <ul>
+            <li>
+                <label>Nama Lengkap:</label>
+                <input type="text" name="nama">
+            </li>
+            <li>
+                <label>Email:</label>
+                <input type="email" name="email">
+            </li>
+            <li>
+                <label>Alamat:</label>
+                <textarea name="alamat">Jl. TMP kalibata No.1,RT.4/RW.04,Duren Tiga,kec.Pancoran,Kota Jakarta Selatan daerah Khusus Ibu Kota jakarta 12760,Jakarta Selatan,Indonesia</textarea>
+            </li>
+            <li>
+                <label>Kota :</label>
+                <input type="text" name="kota" value="Kota"Jakrta Selatan>
+            </li>
+            <li>
+                <label>Usia :</label>
+                <div style="display: inline-block; vertical-align: top;">
+                    1. <input type="radio" name="usia" value="<24" checked> Dibawah 24 <br>
+                    2. <input type="radio" name="usia" value="25-34"> 25 sampai 34 <br>
+                    3. <input type="radio" name="usia" value="35-44"> 35 sampai 44 <br>
+                    4. <input type="radio" name="usia" value="45+"> 45+
+                </div>
+            </li>
+            <li>
+                <label>Musik yang disukai :</label>
+                <input type="checkbox" name="musik" value="rock punkie"> rock punkie
+                <input type="checkbox" name="musik" value="rock india"> rock india
+                <input type="checkbox" name="musik" value="techno" checked> Techno
+                <input type="checkbox" name="musik" value="rockabilly"> Rockabilly
+            </li>
+            <li>
+                <label>Pilihan Penghasilan anda perbulan :</label>
+                <select name="penghasilan">
+                    <option value="1jt-3jt">1 juta - < 3 juta</option>
+                    <option value="3jt-5jt">3 juta - 5 juta</option>
+                    <option value=">5jt">> 5 juta</option>
+                </select>
+            </li>
+        </ul>
+    </fieldset>
+
+    <div class="buttons">
+        <input type="submit" value="kirim">
+        <input type="reset" value="reset">
+    </div>
+</div>
+
+</body>
+</html>

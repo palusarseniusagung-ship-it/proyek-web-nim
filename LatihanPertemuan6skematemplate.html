@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            * {box-sizing: border-box;
+            }
+
+            .container {
+                display: grid;
+                grid-template-columns: 200px 1fr 200px;
+                width: 900px;
+                margin: 20px auto;
+                border: 2px solid black;
+                text-align: center;
+            }
+
+            header, nav, footer {
+                grid-column: span 3;
+                border: 1px solid black;
+                padding: 15px;
+            }
+             
+            .sidebar-kiri, .sidebar-kanan, main {
+                border: 1px solid black;
+                padding: 15px;
+            }
+
+            .box {
+                border: 1px solid black;
+                height: 120px;
+                margin: 10px 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            main{
+                min-height: 350px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+
+
+
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>HEADER WEB</header>
+            <nav>NAVIGATOR</nav>
+
+            <aside class="sidebar-kiri">
+                MENU KIRI
+                <div class="box">LAYAR USER</div>
+                <div class="box">INFO CLIENT</div>
+            </aside>
+
+            <main>ISI WEB</main>
+
+            <aside class="sidebar-kanan">
+                MENU KANAN
+                <div class="box">RSS BERITA IT</div>
+                <div class="box">KUTIPAN-KUTIPAN TERKENAL</div>
+            </aside>
+
+            <footer> <FOOTER WEB></footer>
+        </div>
+    </body>
+</html>

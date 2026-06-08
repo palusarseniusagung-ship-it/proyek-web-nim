@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Mahasiswa Baru</title>
+    
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    
+    <style>
+        
+        body { 
+            font-family: Arial, Helvetica, sans-serif; 
+            background-color: #f0f2f5; 
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container { 
+            width: 100%;
+            max-width: 550px; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            border: 1px solid #ddd;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+        }
+
+        
+        .header-box {
+             border: 2px solid #007bff; 
+             padding: 20px;
+             border-radius: 8px;
+             text-align: center;
+             margin-bottom: 30px;
+             background-color: #ffffff;
+             box-shadow: 6px 6px 0px rgba(0, 123, 255, 0.2); 
+        }
+
+        .header-box h2 {
+             margin: 0;
+             color: #007bff;
+             font-weight: bold;
+             text-transform: uppercase;
+             font-size: 1.4rem;
+             letter-spacing: 1px;
+        }
+
+        
+        .field-group {
+            margin-bottom: 20px;
+        }
+
+        .field-label { 
+            display: block;
+            font-weight: bold; 
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        
+        .input-biasa {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; 
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        
+        .input-biasa:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+        }
+
+        
+        .cke_chrome {
+            transition: all 0.3s ease !important;
+            border-radius: 6px !important;
+            border: 1px solid #ccc !important;
+        }
+        .cke_focus {
+            border-color: #007bff !important;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.25) !important;
+        }
+
+        
+        .btn-simpan {
+            width: 100%;
+            padding: 14px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-simpan:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header-box">
+        <h2>FORM PENDAFTARAN MAHASISWA BARU</h2>
+    </div>
+
+    <form id="regForm">
+        <div class="field-group">
+            <label class="field-label">Nama Lengkap</label>
+            <input type="text" class="input-biasa" id="nama" placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label">Email</label>
+            <input type="email" class="input-biasa" id="email" placeholder="@gmail.com" required>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label">Alamat</label>
+            <textarea id="alamat" name="alamat"></textarea>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label">Tanggal Lahir</label>
+            <input type="text" class="input-biasa" id="datepicker" placeholder="Pilih tanggal" readonly>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label">Asal Sekolah</label>
+            <input type="text" class="input-biasa" id="sekolah" placeholder="Ketik nama sekolah...">
+        </div>
+
+        <button type="submit" class="btn-simpan">Simpan Pendaftaran</button>
+    </form>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+<script>
+    $(document).ready(function() {
+        CKEDITOR.replace('alamat');
+
+        $("#datepicker").datepicker({
+            changeMonth: true,
+            changeYear: true,
+            yearRange: "1990:2020", 
+            dateFormat: "dd-mm-yy"
+        });
+
+        var daftarSekolah = [
+            "SMAN 1 Jakarta", "SMAN 2 Jakarta", "SMAN 70 Jakarta",
+            "SMKN 1 Bandung", "SMA Kristen 1", "SMA Al-Azhar",
+            "SMK Telkom", "SMA Taruna Nusantara", "SMAN 3 Malang", "St.Klaus Kuwu"
+        ];
+        
+        $("#sekolah").autocomplete({
+            source: daftarSekolah
+        });
+
+        $("#regForm").on("submit", function(e) {
+            e.preventDefault();
+            var alamatData = CKEDITOR.instances.alamat.getData();
+            alert("Data Berhasil Disimpan!\nNama: " + $("#nama").val() + "\nSekolah: " + $("#sekolah").val());
+        });
+    });
+</script>
+
+</body>
+</html>

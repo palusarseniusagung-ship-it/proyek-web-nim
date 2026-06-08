@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Soal 1 - Bilangan Terbesar</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 50px; display: flex; justify-content: center; }
+        .box { background: white; padding: 30px; border-radius: 10px; border: 2px solid #333; box-shadow: none; width: 350px; }
+        h2 { text-align: center; color: #007bff; margin-top: 0; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #0056b3; }
+        #hasil { margin-top: 20px; text-align: center; font-weight: bold; padding: 10px; background: #e9ecef; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Cek Bilangan Terbesar</h2>
+    <input type="number" id="n1" placeholder="Masukkan Angka 1">
+    <input type="number" id="n2" placeholder="Masukkan Angka 2">
+    <input type="number" id="n3" placeholder="Masukkan Angka 3">
+    <button onclick="cekTerbesar()">CETAK TERBESAR</button>
+    <div id="hasil">Hasil akan muncul di sini</div>
+</div>
+
+<script>
+    function cekTerbesar() {
+        let a = parseFloat(document.getElementById('n1').value);
+        let b = parseFloat(document.getElementById('n2').value);
+        let c = parseFloat(document.getElementById('n3').value);
+
+        if (isNaN(a) || isNaN(b) || isNaN(c)) {
+            document.getElementById('hasil').innerText = "Isi semua angka!";
+            return;
+        }
+
+        let terbesar = Math.max(a, b, c);
+        document.getElementById('hasil').innerText = "Terbesar: " + terbesar;
+    }
+</script>
+
+</body>
+</html>

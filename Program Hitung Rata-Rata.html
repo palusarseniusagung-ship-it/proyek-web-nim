@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Soal 2 - Rata-Rata Nilai</title>
+    <style>
+        body { font-family: sans-serif; background: #ffffff; padding: 50px; display: flex; justify-content: center; }
+        .box { background: white; padding: 30px; border-radius: 10px; border: 2px solid #000000; box-shadow: none; width: 350px; }
+        h2 { text-align: center; color: #000000; margin-top: 0; }
+        label { font-size: 12px; font-weight: bold; color: #010101; }
+        input { width: 100%; padding: 10px; margin: 5px 0 15px 0; border: 1px solid #090909; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #005eff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        #hasilBox { background: #f8f9fa; font-weight: bold; color: #000000; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Hitung Rata-Rata</h2>
+    <label>Nilai Matematika</label>
+    <input type="number" id="v1">
+    <label>Nilai Web</label>
+    <input type="number" id="v2">
+    <label>Nilai Basis Data</label>
+    <input type="number" id="v3">
+    
+    <button onclick="hitung()">HASIL</button>
+    
+    <label style="display:block; margin-top:20px;">Rata-Rata Akhir:</label>
+    <input type="text" id="hasilBox" readonly>
+</div>
+
+<script>
+    function hitung() {
+        let v1 = parseFloat(document.getElementById('v1').value) || 0;
+        let v2 = parseFloat(document.getElementById('v2').value) || 0;
+        let v3 = parseFloat(document.getElementById('v3').value) || 0;
+        
+        let total = (v1 + v2 + v3) / 3;
+        document.getElementById('hasilBox').value = total.toFixed(2);
+    }
+</script>
+
+</body>
+</html>

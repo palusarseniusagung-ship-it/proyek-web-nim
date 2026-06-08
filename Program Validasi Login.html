@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Soal 3 - Validasi Login</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 50px; display: flex; justify-content: center; }
+        .box { background: white; padding: 30px; border-radius: 10px; border: 2px solid #000000; box-shadow: none; width: 350px; }
+        h2 { text-align: center; color: #000000; margin-top: 0; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #000000; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #0077ff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        #msg { margin-top: 15px; text-align: center; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login System</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="validasi()">LOGIN</button>
+    <div id="msg"></div>
+</div>
+
+<script>
+    function validasi() {
+        let u = document.getElementById('username').value;
+        let p = document.getElementById('password').value;
+        let msg = document.getElementById('msg');
+
+        if (u === "" || p === "") {
+            msg.innerText = "Username dan Password wajib diisi!";
+            msg.style.color = "red";
+        } else {
+            msg.innerText = "Mengecek kredensial...";
+            msg.style.color = "green";
+            // Di sini bisa ditambahkan logika cek database jika diperlukan
+            alert("Mencoba login dengan user: " + u);
+        }
+    }
+</script>
+
+</body>
+</html>
